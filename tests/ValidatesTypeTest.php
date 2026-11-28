@@ -6,6 +6,7 @@ namespace Rak200\Collections\Tests;
 
 use ArrayObject;
 use DateTimeImmutable;
+use DateTimeInterface;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\Internal\ValidatesType;
@@ -197,6 +198,22 @@ final class ValidatesTypeTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
         ValidatesType::checkType(DateTimeImmutable::class, 'not-a-date');
+    }
+
+    public function testInterfaceStringAcceptsImplementor(): void
+    {
+        $this->expectNotToPerformAssertions();
+        ValidatesType::checkType(DateTimeInterface::class, new DateTimeImmutable());
+    }
+
+    public function testInterfaceStringRejectsNonImplementor(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage(sprintf(
+            'Item must be an instance of %s. Got: stdClass',
+            DateTimeInterface::class
+        ));
+        ValidatesType::checkType(DateTimeInterface::class, new stdClass());
     }
 
     public function testLabelIsInterpolatedIntoErrorMessage(): void
