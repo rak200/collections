@@ -10,11 +10,8 @@ use Iterator;
 use Rak200\Caster\Contracts\ToArray;
 use Rak200\Collections\Internal\ValidatesType;
 use Rak200\Utils\Arr;
+use Rak200\Utils\Num;
 use Rak200\Utils\Type;
-
-use function array_search;
-use function array_splice;
-use function count;
 
 /**
  * Key-to-many-values map. Each key holds an ordered list of values; the same
@@ -230,11 +227,11 @@ class MultiMap implements Iterator, Countable, ToArray
         if (!Arr::hasKey($this->items, $key)) {
             return false;
         }
-        $idx = array_search($value, $this->items[$key], true);
-        if ($idx === false) {
+        $idx = Arr::searchOrNull($this->items[$key], $value);
+        if ($idx === null) {
             return false;
         }
-        array_splice($this->items[$key], $idx, 1);
+        $this->items[$key] = Arr::removeAt($this->items[$key], $idx);
         if ($this->items[$key] === []) {
             unset($this->items[$key]);
         }
@@ -251,14 +248,7 @@ class MultiMap implements Iterator, Countable, ToArray
     /** @return list<T_Value> Flat list of every stored value in insertion order. Complexity: O(V) in the total number of values. */
     public function values(): array
     {
-        $flat = [];
-        foreach ($this->items as $values) {
-            foreach ($values as $value) {
-                $flat[] = $value;
-            }
-        }
-
-        return $flat;
+        return Arr::flatMap($this->items, static fn (array $values): array => $values);
     }
 
     /**
@@ -271,21 +261,18 @@ class MultiMap implements Iterator, Countable, ToArray
         return isset($this->items[$key]) ? Arr::count($this->items[$key]) : 0;
     }
 
-    /** Number of distinct keys currently stored. Complexity: O(1). See {@see AbstractCollection::count()} for why the native `count()` stays here. */
+    /** Number of distinct keys currently stored. Complexity: O(1). */
     public function count(): int
     {
-        return count($this->items);
+        return Arr::count($this->items);
     }
 
     /** Total number of values across all keys. Complexity: O(n) in the number of distinct keys. */
     public function total(): int
     {
-        $sum = 0;
-        foreach ($this->items as $list) {
-            $sum += Arr::count($list);
-        }
-
-        return $sum;
+        // A closure, not Arr::count(...): Arr::map() also passes each key, which a
+        // first-class callable would forward as Arr::count()'s second argument.
+        return Num::sum(Arr::map($this->items, static fn (array $list): int => Arr::count($list)));
     }
 
     /** Whether the map holds no entries. Complexity: O(1). */
@@ -371,6 +358,9 @@ class MultiMap implements Iterator, Countable, ToArray
     /** @return list<array{0: T_Key, 1: T_Value}> */
     private function flattenSnapshot(): array
     {
+        // Not Arr::flatMap(): PHPStan infers the callback's [$key, $value] against the
+        // class templates' bounds, as array{int|string, mixed}, which cannot satisfy
+        // the T_Key half of the return type. The loop keeps both halves proven.
         $out = [];
         foreach ($this->items as $key => $list) {
             foreach ($list as $value) {

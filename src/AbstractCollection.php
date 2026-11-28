@@ -8,8 +8,8 @@ use Countable;
 use Iterator;
 use Rak200\Caster\Contracts\ToArray;
 use Rak200\Collections\Internal\ValidatesType;
+use Rak200\Utils\Arr;
 
-use function count;
 use function key;
 use function next;
 use function reset;
@@ -55,16 +55,10 @@ abstract class AbstractCollection implements Iterator, Countable, ToArray
         return $this->type;
     }
 
-    /**
-     * Number of items currently stored. Complexity: O(1).
-     *
-     * Keeps the native `count()`: utils' `Arr::count()` declares a plain `int`,
-     * while `Countable::count()` is analysed as `int<0, max>` — the helper would
-     * cost a PHPStan suppression here for no gain.
-     */
+    /** Number of items currently stored. Complexity: O(1). */
     public function count(): int
     {
-        return count($this->items);
+        return Arr::count($this->items);
     }
 
     /** Whether the collection holds no items. Complexity: O(1). */

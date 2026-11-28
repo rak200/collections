@@ -10,8 +10,6 @@ use Rak200\Collections\Internal\ProvidesValueFactories;
 use Rak200\Collections\Internal\ValidatesType;
 use Rak200\Utils\Arr;
 
-use function array_search;
-
 /**
  * Unique-element set. Identity is hybrid:
  * - objects are unique by {@see spl_object_id()} (same instance only)
@@ -81,9 +79,9 @@ class Set extends AbstractCollection
      */
     public function key(): ?int
     {
-        $pos = array_search(parent::key(), Arr::keys($this->items), true);
+        $key = parent::key();
 
-        return $pos === false ? null : $pos;
+        return $key === null ? null : Arr::keyPositionOrNull($this->items, $key);
     }
 
     /**
