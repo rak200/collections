@@ -9,12 +9,15 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\BiMap;
 use Rak200\Collections\CircularBuffer;
+use Rak200\Collections\Deque;
+use Rak200\Collections\LinkedList;
 use Rak200\Collections\Map;
 use Rak200\Collections\MultiMap;
 use Rak200\Collections\MultiSet;
 use Rak200\Collections\ObjectMap;
 use Rak200\Collections\OrderedSet;
 use Rak200\Collections\PriorityQueue;
+use Rak200\Collections\Queue;
 use Rak200\Collections\Set;
 use Rak200\Collections\Stack;
 use Rak200\Collections\Vector;
@@ -40,12 +43,15 @@ use Rak200\Collections\Vector;
  */
 #[CoversClass(BiMap::class)]
 #[CoversClass(CircularBuffer::class)]
+#[CoversClass(Deque::class)]
+#[CoversClass(LinkedList::class)]
 #[CoversClass(Map::class)]
 #[CoversClass(MultiMap::class)]
 #[CoversClass(MultiSet::class)]
 #[CoversClass(ObjectMap::class)]
 #[CoversClass(OrderedSet::class)]
 #[CoversClass(PriorityQueue::class)]
+#[CoversClass(Queue::class)]
 #[CoversClass(Set::class)]
 #[CoversClass(Stack::class)]
 #[CoversClass(Vector::class)]
@@ -71,6 +77,28 @@ final class ConstructorVisibilityTest extends TestCase
             }
         };
         self::assertInstanceOf(CircularBuffer::class, $b);
+    }
+
+    public function testDequeConstructorIsCallableFromSubclass(): void
+    {
+        $d = new class extends Deque {
+            public function __construct()
+            {
+                parent::__construct(LinkedList::any());
+            }
+        };
+        self::assertInstanceOf(Deque::class, $d);
+    }
+
+    public function testLinkedListConstructorIsCallableFromSubclass(): void
+    {
+        $l = new class extends LinkedList {
+            public function __construct()
+            {
+                parent::__construct();
+            }
+        };
+        self::assertInstanceOf(LinkedList::class, $l);
     }
 
     public function testMapConstructorIsCallableFromSubclass(): void
@@ -137,6 +165,17 @@ final class ConstructorVisibilityTest extends TestCase
             }
         };
         self::assertInstanceOf(PriorityQueue::class, $pq);
+    }
+
+    public function testQueueConstructorIsCallableFromSubclass(): void
+    {
+        $q = new class extends Queue {
+            public function __construct()
+            {
+                parent::__construct(LinkedList::any());
+            }
+        };
+        self::assertInstanceOf(Queue::class, $q);
     }
 
     public function testSetConstructorIsCallableFromSubclass(): void

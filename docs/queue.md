@@ -20,7 +20,7 @@ Reach for it for background-job processing, BFS frontiers, message buffers — a
 
 ## Construction
 
-Like `LinkedList` and `Deque`, `Queue` still exposes a **public** constructor, `__construct()`, soft-`@deprecated`, because it composes a `LinkedList` whose type cannot flow through the `any()` factory. Prefer the factories.
+Build it through the factories. Its constructor, `__construct()`, is `protected` and takes the [`LinkedList`](linked-list.md) the queue wraps. Each factory builds that list with the `LinkedList` factory of the same name, which is how the element type reaches the queue. A subclass hands its own list to `parent::__construct()`.
 
 ```php
 $jobs = Queue::of(Job::class);

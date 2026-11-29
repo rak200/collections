@@ -74,16 +74,17 @@ final class DequeTest extends TestCase
         self::assertCount(2, $d);
     }
 
+    /** @param class-string $type */
     #[DataProvider('rejectedItemProvider')]
     public function testTypeEnforcement(string $type, mixed $wrong): void
     {
-        $d = new Deque($type);
+        $d = Deque::of($type);
         $d->pushBack(new stdClass());
         $this->expectException(InvalidArgumentException::class);
-        $d->pushFront($wrong);
+        $d->pushFront($wrong); // @phpstan-ignore argument.type (runtime rejection test)
     }
 
-    /** @return iterable<string, array{string, mixed}> */
+    /** @return iterable<string, array{class-string, mixed}> */
     public static function rejectedItemProvider(): iterable
     {
         yield 'non-object into stdClass deque' => [stdClass::class, 'not-an-object'];

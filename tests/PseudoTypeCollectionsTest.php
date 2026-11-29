@@ -130,7 +130,7 @@ final class PseudoTypeCollectionsTest extends TestCase
 
     public function testQueueOfArrays(): void
     {
-        $q = new Queue('array');
+        $q = self::build(Queue::class, self::build(LinkedList::class, 'array'));
         $q->enqueue([1, 2]);
         $q->enqueue(['x' => 1]);
         self::assertSame([1, 2], $q->dequeue());
@@ -140,7 +140,7 @@ final class PseudoTypeCollectionsTest extends TestCase
     #[DataProvider('queueRejectionProvider')]
     public function testQueueRejectsInvalidItem(string $type, mixed $wrong): void
     {
-        $q = new Queue($type);
+        $q = self::build(Queue::class, self::build(LinkedList::class, $type));
         $this->expectException(InvalidArgumentException::class);
         $q->enqueue($wrong);
     }
