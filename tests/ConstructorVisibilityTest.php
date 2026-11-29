@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Rak200\Collections\Tests;
 
 use Closure;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\BiMap;
 use Rak200\Collections\CircularBuffer;
@@ -20,9 +21,9 @@ use Rak200\Collections\Vector;
 
 /**
  * Every collection's constructor is `protected` rather than `private` — see
- * CLAUDE.md "Construction — factories, not `new`". Protected (not private) is
- * load-bearing: it is what lets a consumer subclass a collection and still
- * call `parent::__construct()`, which `private` would break.
+ * ARCHITECTURE.md, "Construction goes through factories". Protected (not
+ * private) is load-bearing: it is what lets a consumer subclass a collection
+ * and still call `parent::__construct()`, which `private` would break.
  *
  * Each case below actually instantiates an anonymous subclass that calls
  * `parent::__construct()` — a pure Reflection visibility check does not
@@ -31,10 +32,23 @@ use Rak200\Collections\Vector;
  * subclass exercises the line for real: it works when the constructor is
  * `protected` and raises `Error: Call to private method` when it is not.
  *
- * @internal
+ * For the same reason the class names every collection it subclasses as a
+ * coverage target: coverage is counted only against declared targets, so a
+ * class missing from the list is a constructor this test is never run against.
  *
- * @coversNothing
+ * @internal
  */
+#[CoversClass(BiMap::class)]
+#[CoversClass(CircularBuffer::class)]
+#[CoversClass(Map::class)]
+#[CoversClass(MultiMap::class)]
+#[CoversClass(MultiSet::class)]
+#[CoversClass(ObjectMap::class)]
+#[CoversClass(OrderedSet::class)]
+#[CoversClass(PriorityQueue::class)]
+#[CoversClass(Set::class)]
+#[CoversClass(Stack::class)]
+#[CoversClass(Vector::class)]
 final class ConstructorVisibilityTest extends TestCase
 {
     public function testBiMapConstructorIsCallableFromSubclass(): void

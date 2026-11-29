@@ -34,6 +34,8 @@ class Queue implements Iterator, Countable, ToArray
     private LinkedList $list;
 
     /**
+     * Queue enforcing `$type` on its items, enqueuing `$items` in order.
+     *
      * @deprecated soft-deprecated in 0.5.0 — prefer the static factories ({@see self::of()}, {@see self::ofInt()}, {@see self::any()}, …). Stays public because this collection is composed by others; will be revisited in 1.0.0.
      *
      * @param string            $type  class name or built-in pseudo-type to enforce on items, or `'mixed'` to skip
@@ -128,7 +130,11 @@ class Queue implements Iterator, Countable, ToArray
         $this->list->clear();
     }
 
-    /** @return null|T_Value Item at the current iteration cursor, or null past the end. Complexity: O(1). */
+    /**
+     * Item at the current iteration cursor, or null past the end. Complexity: O(1).
+     *
+     * @return null|T_Value
+     */
     public function current(): mixed
     {
         return $this->list->current();
@@ -158,7 +164,11 @@ class Queue implements Iterator, Countable, ToArray
         return $this->list->valid();
     }
 
-    /** @return T_Value[] Items from head to tail. Complexity: O(n). */
+    /**
+     * Items from head to tail. Complexity: O(n).
+     *
+     * @return T_Value[]
+     */
     public function toArray(): array
     {
         return $this->list->toArray();

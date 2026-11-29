@@ -54,7 +54,7 @@ $config->values();           // [false, 30]
 
 ## ArrayAccess — read-only
 
-Reads (`$map[$k]`, `isset($map[$k])`) work exactly like `Map`. Writes always throw `BadMethodCallException`, so the immutability guarantee extends to array syntax, not just the method API:
+Reads (`$map[$k]`, `isset($map[$k])` — `offsetGet()` and `offsetExists()`) work exactly like `Map`. Writes (`offsetSet()`, `offsetUnset()`) always throw `BadMethodCallException`, so the immutability guarantee extends to array syntax, not just the method API:
 
 ```php
 $config['timeout'];             // 30

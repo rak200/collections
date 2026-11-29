@@ -166,7 +166,11 @@ class PriorityQueue implements Iterator, Countable, ToArray
         $this->iterPos = 0;
     }
 
-    /** @return null|T_Value Item at the current iteration position, or null past the end. Complexity: O(1). */
+    /**
+     * Item at the current iteration position, or null past the end. Complexity: O(1).
+     *
+     * @return null|T_Value
+     */
     public function current(): mixed
     {
         return $this->iterSnapshot[$this->iterPos] ?? null;

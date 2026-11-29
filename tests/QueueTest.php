@@ -6,6 +6,7 @@ namespace Rak200\Collections\Tests;
 
 use DateTimeImmutable;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\Queue;
@@ -13,9 +14,8 @@ use stdClass;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(Queue::class)]
 final class QueueTest extends TestCase
 {
     public function testEmptyQueueState(): void
@@ -100,6 +100,23 @@ final class QueueTest extends TestCase
             $out[] = $item;
         }
         self::assertSame([$a, $b, $c], $out);
+    }
+
+    public function testIterationKeysAreOffsetsFromTheHead(): void
+    {
+        $q = Queue::ofString(['a', 'b', 'c']);
+        $q->dequeue();
+        $seen = [];
+        foreach ($q as $offset => $item) {
+            $seen[$offset] = $item;
+        }
+        self::assertSame([0 => 'b', 1 => 'c'], $seen);
+    }
+
+    public function testGetTypeReportsTheDiscriminator(): void
+    {
+        self::assertSame('mixed', Queue::any()->getType());
+        self::assertSame('int', Queue::ofInt()->getType());
     }
 
     public function testIsEmptyAndClear(): void

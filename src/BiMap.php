@@ -251,7 +251,11 @@ class BiMap implements Iterator, Countable, ToArray
         $this->valueHashToKey = [];
     }
 
-    /** @return null|T_Value Value at the current iteration cursor, or null past the end. Complexity: O(1). */
+    /**
+     * Value at the current iteration cursor, or null past the end. Complexity: O(1).
+     *
+     * @return null|T_Value
+     */
     public function current(): mixed
     {
         $key = key($this->keyToValue);
@@ -259,7 +263,11 @@ class BiMap implements Iterator, Countable, ToArray
         return $key === null ? null : $this->keyToValue[$key];
     }
 
-    /** @return null|T_Key Key at the current iteration cursor, or null past the end. Complexity: O(1). */
+    /**
+     * Key at the current iteration cursor, or null past the end. Complexity: O(1).
+     *
+     * @return null|T_Key
+     */
     public function key(): int|string|null
     {
         return key($this->keyToValue);
@@ -283,7 +291,11 @@ class BiMap implements Iterator, Countable, ToArray
         return key($this->keyToValue) !== null;
     }
 
-    /** @return array<T_Key, T_Value> Entries indexed by key, in insertion order. Complexity: O(1) (returned directly; PHP copies on write). */
+    /**
+     * Entries indexed by key, in insertion order. Complexity: O(1) (returned directly; PHP copies on write).
+     *
+     * @return array<T_Key, T_Value>
+     */
     public function toArray(): array
     {
         return $this->keyToValue;

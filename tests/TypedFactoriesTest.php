@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Rak200\Collections\Tests;
 
 use DateTimeImmutable;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\BiMap;
 use Rak200\Collections\CircularBuffer;
@@ -27,13 +28,27 @@ use stdClass;
 /**
  * Runtime coverage of the `of()` / `ofInt()` / `any()` typed factories. Static
  * inference (the reason the factories exist) is exercised implicitly: this
- * file is analysed at PHPStan level 9, so any factory returning a wrongly
+ * file is analysed at PHPStan `level: max`, so any factory returning a wrongly
  * parameterised collection would fail the build.
  *
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(BiMap::class)]
+#[CoversClass(CircularBuffer::class)]
+#[CoversClass(Deque::class)]
+#[CoversClass(ImmutableMap::class)]
+#[CoversClass(ImmutableSet::class)]
+#[CoversClass(LinkedList::class)]
+#[CoversClass(Map::class)]
+#[CoversClass(MultiMap::class)]
+#[CoversClass(MultiSet::class)]
+#[CoversClass(ObjectMap::class)]
+#[CoversClass(OrderedSet::class)]
+#[CoversClass(PriorityQueue::class)]
+#[CoversClass(Queue::class)]
+#[CoversClass(Set::class)]
+#[CoversClass(Stack::class)]
+#[CoversClass(Vector::class)]
 final class TypedFactoriesTest extends TestCase
 {
     public function testVectorFactories(): void
@@ -55,6 +70,9 @@ final class TypedFactoriesTest extends TestCase
 
         $strings = Set::ofString(['a', 'a', 'b']);
         self::assertCount(2, $strings);
+
+        $objects = Set::ofObject([new stdClass()]);
+        self::assertSame('object', $objects->getType());
     }
 
     public function testOrderedSetFactories(): void

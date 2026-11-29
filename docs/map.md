@@ -108,7 +108,7 @@ Both return snapshots — mutating the returned array does not touch the map.
 
 ## ArrayAccess
 
-`Map` implements the full `ArrayAccess` surface, so it reads and writes like a native associative array. Writes go through the same key and value validation as `set()`.
+`Map` implements the full `ArrayAccess` surface — `offsetGet()`, `offsetSet()`, `offsetExists()`, `offsetUnset()` — so it reads and writes like a native associative array. Writes go through the same key and value validation as `set()`.
 
 ```php
 $config = Map::any();

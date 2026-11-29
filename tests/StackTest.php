@@ -6,6 +6,7 @@ namespace Rak200\Collections\Tests;
 
 use DateTimeImmutable;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\AbstractCollection;
 use Rak200\Collections\Stack;
@@ -13,9 +14,8 @@ use stdClass;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(Stack::class)]
 final class StackTest extends TestCase
 {
     public function testEmptyStackState(): void

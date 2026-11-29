@@ -8,15 +8,15 @@ use ArrayObject;
 use DateTimeImmutable;
 use DateTimeInterface;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\Internal\ValidatesType;
 use stdClass;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(ValidatesType::class)]
 final class ValidatesTypeTest extends TestCase
 {
     public function testMixedSkipsCheckForAnyValue(): void

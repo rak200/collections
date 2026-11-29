@@ -9,6 +9,7 @@ use Countable;
 use DateTimeImmutable;
 use InvalidArgumentException;
 use Iterator;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Rak200\Caster\Contracts\ToArray;
@@ -18,9 +19,8 @@ use TypeError;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(ObjectMap::class)]
 final class ObjectMapTest extends TestCase
 {
     use ConstructsProtected;

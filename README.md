@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/rak200/collections/actions/workflows/ci.yml/badge.svg)](https://github.com/rak200/collections/actions/workflows/ci.yml)
 [![Coverage](https://codecov.io/gh/rak200/collections/graph/badge.svg)](https://codecov.io/gh/rak200/collections)
-[![Infection MSI](https://img.shields.io/badge/mutation%20MSI-100%25-brightgreen)](infection.json5.dist)
+[![Mutation testing](https://img.shields.io/badge/Infection-min%20covered%20MSI%20100%25-brightgreen?logo=php&logoColor=white)](infection.json5.dist)
 [![Latest tag](https://img.shields.io/github/v/tag/rak200/collections?sort=semver)](https://github.com/rak200/collections/tags)
 [![PHP](https://img.shields.io/badge/php-8.4%2B-777bb4?logo=php&logoColor=white)](https://www.php.net/)
 [![PHPStan](https://img.shields.io/badge/PHPStan-level%20max-brightgreen?logo=php&logoColor=white)](https://phpstan.org/)
@@ -374,17 +374,21 @@ Caster::toJson($users);            // delegates to $users->toArray()
 
 ```bash
 composer install
+composer lint       # PHP-CS-Fixer, check-only (composer fix applies it)
+composer analyse    # PHPStan, level max
 composer test       # PHPUnit 13
-composer phpstan    # PHPStan level max
-composer cs-check   # PHP-CS-Fixer, @PhpCsFixer preset (dry-run)
-composer infection  # Infection mutation testing, minMsi/minCoveredMsi 100
+composer coverage   # the line-coverage floor in .coverage-floor, read from coverage.xml
+composer scan       # semgrep, installed outside Composer
+composer mutation   # Infection, min covered MSI 100
 ```
 
-The suite uses PHPUnit 13 and covers every `src/` class. Each class has a paired `tests/*Test.php` exercising construction, type enforcement, public API, and interface compliance. `composer phpstan` runs level-max static analysis, including a project extension (`phpstan/CollectionTypeResolver.php`) that binds each collection's generics from its factory/constructor discriminator strings. `composer infection` gates test *quality* — every mutant Infection can generate must be killed or provably equivalent (see `@infection-ignore-all` comments in `src/`).
+The tool configurations come from [`rak200/coding-standard-php`](https://github.com/rak200/coding-standard-php), the one dev dependency. `composer coverage` reads the clover report a coverage run writes: `composer test -- --coverage-clover=coverage.xml`.
+
+The suite covers every `src/` class. Each class has a paired `tests/*Test.php` exercising construction, type enforcement, public API, and interface compliance, and every test class declares the class it covers. `composer analyse` runs level-max static analysis, including a project extension (`phpstan/CollectionTypeResolver.php`) that binds each collection's generics from its factory/constructor discriminator strings. `composer mutation` gates test *quality* — every mutant Infection can generate must be killed or provably equivalent (see `@infection-ignore-all` comments in `src/`).
 
 ## Versioning
 
-Follows [Semantic Versioning](https://semver.org) — still pre-1.0 while the API stabilizes. The `Latest tag` badge above tracks the pushed git tag automatically; see `CLAUDE.md` for the release checklist.
+Follows [Semantic Versioning](https://semver.org) — still pre-1.0 while the API stabilizes, so a breaking change cuts a minor. Releases are cut by release-please from the commit history, which also writes [`CHANGELOG.md`](CHANGELOG.md); the `Latest tag` badge above tracks the pushed git tag.
 
 ## License
 

@@ -193,7 +193,11 @@ class CircularBuffer implements Iterator, Countable, ToArray
         $this->iterPos = 0;
     }
 
-    /** @return null|T_Value Item at the current iteration position (oldest to newest), or null past the end. Complexity: O(1). */
+    /**
+     * Item at the current iteration position (oldest to newest), or null past the end. Complexity: O(1).
+     *
+     * @return null|T_Value
+     */
     public function current(): mixed
     {
         if ($this->iterPos >= $this->count) {
@@ -227,7 +231,11 @@ class CircularBuffer implements Iterator, Countable, ToArray
         return $this->iterPos < $this->count;
     }
 
-    /** @return list<T_Value> Items from oldest to newest. Complexity: O(n). */
+    /**
+     * Items from oldest to newest. Complexity: O(n).
+     *
+     * @return list<T_Value>
+     */
     public function toArray(): array
     {
         $out = [];

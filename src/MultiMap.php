@@ -239,13 +239,21 @@ class MultiMap implements Iterator, Countable, ToArray
         return true;
     }
 
-    /** @return list<T_Key> Keys in insertion order (each key once). Complexity: O(n) in the number of distinct keys. */
+    /**
+     * Keys in insertion order (each key once). Complexity: O(n) in the number of distinct keys.
+     *
+     * @return list<T_Key>
+     */
     public function keys(): array
     {
         return Arr::keys($this->items);
     }
 
-    /** @return list<T_Value> Flat list of every stored value in insertion order. Complexity: O(V) in the total number of values. */
+    /**
+     * Flat list of every stored value in insertion order. Complexity: O(V) in the total number of values.
+     *
+     * @return list<T_Value>
+     */
     public function values(): array
     {
         return Arr::flatMap($this->items, static fn (array $values): array => $values);
@@ -294,13 +302,21 @@ class MultiMap implements Iterator, Countable, ToArray
         $this->iterPos = 0;
     }
 
-    /** @return null|T_Value Value at the current iteration position, or null past the end. Complexity: O(1). */
+    /**
+     * Value at the current iteration position, or null past the end. Complexity: O(1).
+     *
+     * @return null|T_Value
+     */
     public function current(): mixed
     {
         return $this->iterSnapshot[$this->iterPos][1] ?? null;
     }
 
-    /** @return T_Key Key at the current iteration position. Complexity: O(1). */
+    /**
+     * Key at the current iteration position. Complexity: O(1).
+     *
+     * @return T_Key
+     */
     public function key(): int|string|null
     {
         return $this->iterSnapshot[$this->iterPos][0] ?? null;
@@ -325,7 +341,11 @@ class MultiMap implements Iterator, Countable, ToArray
         return $this->iterSnapshot !== null && isset($this->iterSnapshot[$this->iterPos]);
     }
 
-    /** @return array<T_Key, list<T_Value>> Entries indexed by key, in insertion order. Complexity: O(1) (returned directly; PHP copies on write). */
+    /**
+     * Entries indexed by key, in insertion order. Complexity: O(1) (returned directly; PHP copies on write).
+     *
+     * @return array<T_Key, list<T_Value>>
+     */
     public function toArray(): array
     {
         return $this->items;

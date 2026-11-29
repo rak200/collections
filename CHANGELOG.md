@@ -5,8 +5,6 @@ All notable changes to `rak200/collections` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-
 ## [0.8.0] - 2026-07-25
 
 Dependency release: `rak200/utils` moves from `^1.0` to `^4.4` and `rak200/caster` from `^1.0` to `^3.1`, and the call sites are rebuilt on what those majors changed. The headline is a **latent correctness bug** that the utils bump would otherwise have introduced: `Arr::has()` became a dot-path lookup in utils 3.0.0, and every key lookup in this library is a *literal*-key lookup. The public API is unchanged.

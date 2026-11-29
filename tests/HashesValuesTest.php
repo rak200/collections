@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Rak200\Collections\Tests;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\CoversTrait;
 use PHPUnit\Framework\TestCase;
+use Rak200\Collections\Internal\HashesValues;
 use Rak200\Collections\Set;
 use ReflectionMethod;
 use stdClass;
@@ -25,9 +27,8 @@ use function var_export;
  * differently".
  *
  * @internal
- *
- * @coversNothing
  */
+#[CoversTrait(HashesValues::class)]
 final class HashesValuesTest extends TestCase
 {
     public function testObjectHash(): void
@@ -88,7 +89,7 @@ final class HashesValuesTest extends TestCase
     private static function hash(mixed $value): string
     {
         /** @var string $hash hashValue()'s return type is declared string; Reflection erases it to mixed */
-        $hash = (new ReflectionMethod(Set::class, 'hashValue'))->invoke(null, $value);
+        $hash = new ReflectionMethod(Set::class, 'hashValue')->invoke(null, $value);
 
         return $hash;
     }

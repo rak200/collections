@@ -160,19 +160,31 @@ class Map extends AbstractCollection implements ArrayAccess
         return true;
     }
 
-    /** @return list<int|string> Keys in insertion order. Complexity: O(n). */
+    /**
+     * Keys in insertion order. Complexity: O(n).
+     *
+     * @return list<int|string>
+     */
     public function keys(): array
     {
         return Arr::keys($this->items);
     }
 
-    /** @return T_Value[] Values in insertion order. Complexity: O(n). */
+    /**
+     * Values in insertion order. Complexity: O(n).
+     *
+     * @return T_Value[]
+     */
     public function values(): array
     {
         return Arr::values($this->items);
     }
 
-    /** @return null|T_Value Value at the current iteration cursor, or null past the end. Complexity: O(1). */
+    /**
+     * Value at the current iteration cursor, or null past the end. Complexity: O(1).
+     *
+     * @return null|T_Value
+     */
     public function current(): mixed
     {
         return parent::current();

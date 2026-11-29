@@ -7,6 +7,7 @@ namespace Rak200\Collections\Tests;
 use ArrayAccess;
 use DateTimeImmutable;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\AbstractCollection;
@@ -15,9 +16,8 @@ use stdClass;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(Map::class)]
 final class MapTest extends TestCase
 {
     use ConstructsProtected;

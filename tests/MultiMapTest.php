@@ -6,6 +6,7 @@ namespace Rak200\Collections\Tests;
 
 use DateTimeImmutable;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\MultiMap;
@@ -13,9 +14,8 @@ use stdClass;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(MultiMap::class)]
 final class MultiMapTest extends TestCase
 {
     use ConstructsProtected;
@@ -87,6 +87,14 @@ final class MultiMapTest extends TestCase
         self::assertTrue($m->removeValue('k', 'a'));
         self::assertSame(['a', 'b'], $m->get('k'));
         self::assertFalse($m->removeValue('k', 'missing'));
+    }
+
+    public function testRemoveValueOnAbsentKeyReturnsFalse(): void
+    {
+        $m = MultiMap::any();
+        $m->add('k', 'a');
+        self::assertFalse($m->removeValue('other', 'a'));
+        self::assertSame(['a'], $m->get('k'));
     }
 
     public function testRemoveLastValueDropsKey(): void

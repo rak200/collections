@@ -7,6 +7,7 @@ namespace Rak200\Collections\Tests;
 use ArrayObject;
 use DateTimeImmutable;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\BiMap;
@@ -27,9 +28,8 @@ use stdClass;
  * `'callable'`, `'object'`) exposed through {@see ValidatesType}.
  *
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(ValidatesType::class)]
 final class PseudoTypeCollectionsTest extends TestCase
 {
     use ConstructsProtected;
@@ -243,7 +243,9 @@ final class PseudoTypeCollectionsTest extends TestCase
     {
         $v = Vector::ofCallable();
         $v->add(0, fn () => 'closure');
+        // @phpstan-ignore rak200.firstClassCallable (the 'callable' discriminator must accept a callable string)
         $v->add(1, 'strlen');
+        // @phpstan-ignore rak200.firstClassCallable (and a callable array)
         $v->add(2, [self::class, 'staticHelper']);
         self::assertCount(3, $v);
     }

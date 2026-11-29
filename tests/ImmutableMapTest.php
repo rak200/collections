@@ -7,6 +7,7 @@ namespace Rak200\Collections\Tests;
 use BadMethodCallException;
 use DateTimeImmutable;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\ImmutableMap;
 use Rak200\Collections\Map;
@@ -15,9 +16,8 @@ use stdClass;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(ImmutableMap::class)]
 final class ImmutableMapTest extends TestCase
 {
     use ConstructsProtected;
