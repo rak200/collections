@@ -72,7 +72,7 @@ Collections are built through **static factories**, not `new` (constructors are 
 
 Key/value collections take the key discriminator first — `Map::of('string', Foo::class)`, `BiMap::of('int', Foo::class)`, `ObjectMap::of(Key::class, Value::class)` — or `X::any()` for untyped. `CircularBuffer` keeps capacity first: `CircularBuffer::any(3)` / `CircularBuffer::of(3, Foo::class)`. `OrderedSet` takes an optional comparator last: `OrderedSet::of(Foo::class, comparator: $cmp)`.
 
-> `LinkedList`, `Queue`, and `Deque` still expose public (soft-`@deprecated`) constructors because they are composed by other collections; prefer their factories in new code.
+> `LinkedList`, `Queue`, and `Deque` still expose public (soft-`@deprecated`) constructors because `Queue` and `Deque` build a `LinkedList` internally; prefer their factories in new code.
 
 ## Usage
 
