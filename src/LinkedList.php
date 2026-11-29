@@ -62,7 +62,7 @@ class LinkedList implements Iterator, Countable, ToArray
     /**
      * List enforcing `$type` on its items, appending `$items` in order.
      *
-     * @deprecated soft-deprecated in 0.5.0 — prefer the static factories ({@see self::of()}, {@see self::ofInt()}, {@see self::any()}, …). Stays public because this collection is composed by others; will be revisited in 1.0.0.
+     * @deprecated soft-deprecated in 0.5.0 — prefer the static factories ({@see self::of()}, {@see self::ofInt()}, {@see self::any()}, …). Stays public because this collection is composed by others; becomes protected in a later minor release (rak200/collections#4).
      *
      * @param string            $type  class name or built-in pseudo-type to enforce on items, or `'mixed'` to skip
      * @param iterable<T_Value> $items initial items appended in order
