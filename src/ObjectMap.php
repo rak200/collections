@@ -178,13 +178,21 @@ class ObjectMap implements Iterator, Countable, ToArray
         return true;
     }
 
-    /** @return list<T_Key> Keys in insertion order. Complexity: O(n). */
+    /**
+     * Keys in insertion order. Complexity: O(n).
+     *
+     * @return list<T_Key>
+     */
     public function keys(): array
     {
         return Arr::values($this->keys);
     }
 
-    /** @return list<T_Value> Values in insertion order. Complexity: O(n). */
+    /**
+     * Values in insertion order. Complexity: O(n).
+     *
+     * @return list<T_Value>
+     */
     public function values(): array
     {
         return Arr::values($this->values);
@@ -209,7 +217,11 @@ class ObjectMap implements Iterator, Countable, ToArray
         $this->values = [];
     }
 
-    /** @return null|T_Value Value at the current iteration cursor, or null past the end. Complexity: O(1). */
+    /**
+     * Value at the current iteration cursor, or null past the end. Complexity: O(1).
+     *
+     * @return null|T_Value
+     */
     public function current(): ?object
     {
         $hash = key($this->values);
@@ -217,7 +229,11 @@ class ObjectMap implements Iterator, Countable, ToArray
         return $hash === null ? null : $this->values[$hash];
     }
 
-    /** @return null|T_Key Key at the current iteration cursor, or null past the end. Complexity: O(1). */
+    /**
+     * Key at the current iteration cursor, or null past the end. Complexity: O(1).
+     *
+     * @return null|T_Key
+     */
     public function key(): ?object
     {
         $hash = key($this->values);

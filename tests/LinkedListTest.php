@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Rak200\Collections\Tests;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\Internal\LinkedNode;
@@ -14,9 +15,8 @@ use stdClass;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(LinkedList::class)]
 final class LinkedListTest extends TestCase
 {
     public function testEmptyListState(): void
@@ -100,6 +100,13 @@ final class LinkedListTest extends TestCase
         $node = $list->push(new stdClass());
         $this->expectException(InvalidArgumentException::class);
         $list->insertBefore($node, 'not-an-object'); // @phpstan-ignore argument.type (runtime rejection test)
+    }
+
+    public function testUnshiftRejectsWrongType(): void
+    {
+        $list = LinkedList::of(stdClass::class);
+        $this->expectException(InvalidArgumentException::class);
+        $list->unshift('not-an-object'); // @phpstan-ignore argument.type (runtime rejection test)
     }
 
     public function testInsertBeforeAtHeadUpdatesHead(): void

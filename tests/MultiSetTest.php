@@ -5,15 +5,15 @@ declare(strict_types=1);
 namespace Rak200\Collections\Tests;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\MultiSet;
 use stdClass;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(MultiSet::class)]
 final class MultiSetTest extends TestCase
 {
     public function testEmptyState(): void

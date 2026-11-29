@@ -157,13 +157,21 @@ final class ImmutableMap implements Iterator, ArrayAccess, Countable, ToArray
         return Arr::hasKey($this->items, $key);
     }
 
-    /** @return T_Key[] Keys in insertion order. Complexity: O(n). */
+    /**
+     * Keys in insertion order. Complexity: O(n).
+     *
+     * @return T_Key[]
+     */
     public function keys(): array
     {
         return Arr::keys($this->items);
     }
 
-    /** @return T_Value[] Values in insertion order. Complexity: O(n). */
+    /**
+     * Values in insertion order. Complexity: O(n).
+     *
+     * @return T_Value[]
+     */
     public function values(): array
     {
         return Arr::values($this->items);
@@ -181,7 +189,11 @@ final class ImmutableMap implements Iterator, ArrayAccess, Countable, ToArray
         return $this->items === [];
     }
 
-    /** @return null|T_Value Value at the current iteration cursor, or null past the end. Complexity: O(1). */
+    /**
+     * Value at the current iteration cursor, or null past the end. Complexity: O(1).
+     *
+     * @return null|T_Value
+     */
     public function current(): mixed
     {
         $key = key($this->items);
@@ -255,7 +267,11 @@ final class ImmutableMap implements Iterator, ArrayAccess, Countable, ToArray
         throw new BadMethodCallException('ImmutableMap cannot be modified.');
     }
 
-    /** @return array<T_Key, T_Value> Entries in insertion order. Complexity: O(1) (returned directly; PHP copies on write). */
+    /**
+     * Entries in insertion order. Complexity: O(1) (returned directly; PHP copies on write).
+     *
+     * @return array<T_Key, T_Value>
+     */
     public function toArray(): array
     {
         return $this->items;

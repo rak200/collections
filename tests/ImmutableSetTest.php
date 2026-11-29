@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Rak200\Collections\Tests;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\ImmutableSet;
 use Rak200\Collections\Set;
@@ -13,9 +14,8 @@ use stdClass;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(ImmutableSet::class)]
 final class ImmutableSetTest extends TestCase
 {
     public function testEmptyState(): void

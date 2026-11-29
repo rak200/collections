@@ -70,7 +70,7 @@ $users->toArray();   // [1 => $bob] — offset 1 kept, not renumbered
 
 ## ArrayAccess
 
-The full `ArrayAccess` surface is implemented, so a `Vector` reads and writes like a native array. Appending with `$v[] =` picks the next free integer offset.
+The full `ArrayAccess` surface — `offsetGet()`, `offsetSet()`, `offsetExists()`, `offsetUnset()` — is implemented, so a `Vector` reads and writes like a native array. Appending with `$v[] =` picks the next free integer offset.
 
 ```php
 $bag = Vector::any();

@@ -6,6 +6,7 @@ namespace Rak200\Collections\Tests;
 
 use Error;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\Internal\LinkedNode;
@@ -14,9 +15,8 @@ use stdClass;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(LinkedNode::class)]
 final class LinkedNodeTest extends TestCase
 {
     #[DataProvider('guardedPropertyProvider')]

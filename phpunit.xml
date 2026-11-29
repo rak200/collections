@@ -5,6 +5,7 @@
          colors="true"
          failOnRisky="true"
          failOnWarning="true"
+         requireCoverageMetadata="true"
          cacheDirectory=".phpunit.cache">
     <testsuites>
         <testsuite name="default">

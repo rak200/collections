@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Rak200\Collections\Tests;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\BiMap;
 use Rak200\Collections\ImmutableMap;
@@ -23,9 +24,14 @@ use Rak200\Collections\Set;
  * a nested array masquerade as a dotted key.
  *
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(BiMap::class)]
+#[CoversClass(ImmutableMap::class)]
+#[CoversClass(ImmutableSet::class)]
+#[CoversClass(Map::class)]
+#[CoversClass(MultiMap::class)]
+#[CoversClass(OrderedSet::class)]
+#[CoversClass(Set::class)]
 final class LiteralKeyLookupTest extends TestCase
 {
     public function testMapTreatsDottedKeyLiterally(): void

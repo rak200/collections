@@ -6,6 +6,7 @@ namespace Rak200\Collections\Tests;
 
 use DateTimeImmutable;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\PriorityQueue;
 use ReflectionProperty;
@@ -13,9 +14,8 @@ use stdClass;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(PriorityQueue::class)]
 final class PriorityQueueTest extends TestCase
 {
     public function testEmptyQueueState(): void
@@ -25,6 +25,12 @@ final class PriorityQueueTest extends TestCase
         self::assertNull($pq->peek());
         self::assertNull($pq->dequeue());
         self::assertSame([], $pq->toArray());
+    }
+
+    public function testGetTypeReportsTheDiscriminator(): void
+    {
+        self::assertSame('mixed', PriorityQueue::any()->getType());
+        self::assertSame('int', PriorityQueue::ofInt()->getType());
     }
 
     public function testHigherPriorityIsExtractedFirst(): void

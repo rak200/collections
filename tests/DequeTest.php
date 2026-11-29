@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Rak200\Collections\Tests;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\Deque;
@@ -12,9 +13,8 @@ use stdClass;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(Deque::class)]
 final class DequeTest extends TestCase
 {
     public function testEmptyState(): void
@@ -106,6 +106,17 @@ final class DequeTest extends TestCase
             $out[] = $v;
         }
         self::assertSame(['z', 'a', 'b'], $out);
+    }
+
+    public function testIterationKeysAreOffsetsFromTheFront(): void
+    {
+        $d = Deque::ofString(['a', 'b']);
+        $d->pushFront('z');
+        $seen = [];
+        foreach ($d as $offset => $item) {
+            $seen[$offset] = $item;
+        }
+        self::assertSame([0 => 'z', 1 => 'a', 2 => 'b'], $seen);
     }
 
     public function testClear(): void

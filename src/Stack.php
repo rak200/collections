@@ -111,7 +111,11 @@ class Stack extends AbstractCollection
         $this->position = 0;
     }
 
-    /** @return T_Value Item at the current iteration position (top-to-bottom). Complexity: O(1). */
+    /**
+     * Item at the current iteration position (top-to-bottom). Complexity: O(1).
+     *
+     * @return T_Value
+     */
     public function current(): mixed
     {
         return $this->items[Arr::count($this->items) - 1 - $this->position];

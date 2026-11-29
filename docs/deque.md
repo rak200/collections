@@ -22,7 +22,7 @@ Reach for it for browser-style back/forward history, sliding-window scans, work-
 
 ## Construction
 
-Like `LinkedList` and `Queue`, `Deque` still exposes a **public** constructor, soft-`@deprecated`, because it composes a `LinkedList` whose type cannot flow through the `any()` factory. Prefer the factories.
+Like `LinkedList` and `Queue`, `Deque` still exposes a **public** constructor, `__construct()`, soft-`@deprecated`, because it composes a `LinkedList` whose type cannot flow through the `any()` factory. Prefer the factories.
 
 ```php
 $history = Deque::of(Page::class);

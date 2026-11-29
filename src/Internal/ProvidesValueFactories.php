@@ -51,6 +51,8 @@ trait ProvidesValueFactories
     }
 
     /**
+     * Collection of ints (`'int'` discriminator).
+     *
      * @param iterable<array-key, mixed> $items
      *
      * @return self<int>
@@ -63,6 +65,8 @@ trait ProvidesValueFactories
     }
 
     /**
+     * Collection of strings (`'string'` discriminator).
+     *
      * @param iterable<array-key, mixed> $items
      *
      * @return self<string>
@@ -75,6 +79,8 @@ trait ProvidesValueFactories
     }
 
     /**
+     * Collection of bools (`'bool'` discriminator).
+     *
      * @param iterable<array-key, mixed> $items
      *
      * @return self<bool>
@@ -87,6 +93,8 @@ trait ProvidesValueFactories
     }
 
     /**
+     * Collection of floats (`'float'` discriminator).
+     *
      * @param iterable<array-key, mixed> $items
      *
      * @return self<float>
@@ -99,6 +107,8 @@ trait ProvidesValueFactories
     }
 
     /**
+     * Collection of callables (`'callable'` discriminator).
+     *
      * @param iterable<array-key, mixed> $items
      *
      * @return self<callable>

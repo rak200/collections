@@ -22,7 +22,7 @@ Reach for it when you need to splice items in or out mid-sequence and can hold o
 
 ## Construction
 
-`LinkedList` still exposes a **public** constructor, soft-`@deprecated`, because `Queue` and `Deque` compose a list internally and their element type cannot flow through the `any()` factory. Prefer the factories in new code.
+`LinkedList` still exposes a **public** constructor, `__construct()`, soft-`@deprecated`, because `Queue` and `Deque` compose a list internally and their element type cannot flow through the `any()` factory. Prefer the factories in new code.
 
 ```php
 $tasks = LinkedList::of(Task::class);

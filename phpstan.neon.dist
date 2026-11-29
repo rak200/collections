@@ -1,11 +1,18 @@
+# Static analysis is Layer 2: the level and the analyser's own settings live in
+# vendor/rak200/coding-standard-php. What to look at, and where to cache, is ours.
+includes:
+    - vendor/rak200/coding-standard-php/phpstan.neon.dist
+
 parameters:
-    level: max
     paths:
         - phpstan
         - src
         - tests
     tmpDir: .phpstan.cache
 
+# This library's own extension: it binds each collection's generic parameters from
+# the discriminator string passed to its factory or constructor. Why the analyser
+# needs it is in its class docblock, phpstan/CollectionTypeResolver.php.
 services:
     -
         class: Rak200\Collections\PHPStan\CollectionTypeResolver

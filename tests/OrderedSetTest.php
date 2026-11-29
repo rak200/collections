@@ -6,6 +6,7 @@ namespace Rak200\Collections\Tests;
 
 use DateTimeImmutable;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\AbstractCollection;
 use Rak200\Collections\OrderedSet;
@@ -13,9 +14,8 @@ use stdClass;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(OrderedSet::class)]
 final class OrderedSetTest extends TestCase
 {
     public function testEmptyState(): void
@@ -141,6 +141,16 @@ final class OrderedSetTest extends TestCase
         $s->add(2);
         self::assertFalse($s->add(2));  // duplicate
         self::assertSame([1, 2, 3], $s->toArray());
+    }
+
+    public function testIterationKeysArePositionsInSortedOrder(): void
+    {
+        $s = OrderedSet::any([3, 1, 2], static fn ($a, $b) => $a <=> $b);
+        $seen = [];
+        foreach ($s as $position => $item) {
+            $seen[$position] = $item;
+        }
+        self::assertSame([0 => 1, 1 => 2, 2 => 3], $seen);
     }
 
     public function testMixedInsertionOrder(): void

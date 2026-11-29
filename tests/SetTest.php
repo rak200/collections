@@ -6,6 +6,7 @@ namespace Rak200\Collections\Tests;
 
 use DateTimeImmutable;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\Collections\AbstractCollection;
 use Rak200\Collections\Set;
@@ -13,9 +14,8 @@ use stdClass;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(Set::class)]
 final class SetTest extends TestCase
 {
     public function testEmptySetState(): void
@@ -107,6 +107,17 @@ final class SetTest extends TestCase
             $out[] = $item;
         }
         self::assertSame([$a, $b], $out);
+    }
+
+    public function testIterationKeysArePositionsNotHashes(): void
+    {
+        $s = Set::ofString(['a', 'b', 'c']);
+        $s->remove('a');
+        $seen = [];
+        foreach ($s as $position => $item) {
+            $seen[$position] = $item;
+        }
+        self::assertSame([0 => 'b', 1 => 'c'], $seen);
     }
 
     public function testIsAbstractCollection(): void

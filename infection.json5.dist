@@ -4,6 +4,9 @@
         "directories": ["src"]
     },
     "timeout": 10,
+    // minCoveredMsi is the floor the standard mandates. It leaves minMsi out, because
+    // mandating it would mandate full line coverage too; this repository has that
+    // (.coverage-floor is 100), so it holds both.
     "minMsi": 100,
     "minCoveredMsi": 100,
     "logs": {
