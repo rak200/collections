@@ -51,15 +51,16 @@ final class QueueTest extends TestCase
         self::assertCount(1, $q);
     }
 
+    /** @param class-string $type */
     #[DataProvider('rejectedItemProvider')]
     public function testClassTypeRejectsInvalidItem(string $type, mixed $wrong): void
     {
-        $q = new Queue($type);
+        $q = Queue::of($type);
         $this->expectException(InvalidArgumentException::class);
-        $q->enqueue($wrong);
+        $q->enqueue($wrong); // @phpstan-ignore argument.type (runtime rejection test)
     }
 
-    /** @return iterable<string, array{string, mixed}> */
+    /** @return iterable<string, array{class-string, mixed}> */
     public static function rejectedItemProvider(): iterable
     {
         yield 'non-object into stdClass queue' => [stdClass::class, 'not-an-object'];

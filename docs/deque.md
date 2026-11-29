@@ -22,7 +22,7 @@ Reach for it for browser-style back/forward history, sliding-window scans, work-
 
 ## Construction
 
-Like `LinkedList` and `Queue`, `Deque` still exposes a **public** constructor, `__construct()`, soft-`@deprecated`, because it composes a `LinkedList` whose type cannot flow through the `any()` factory. Prefer the factories.
+Build it through the factories. Its constructor, `__construct()`, is `protected` and takes the [`LinkedList`](linked-list.md) the deque wraps. Each factory builds that list with the `LinkedList` factory of the same name, which is how the element type reaches the deque. A subclass hands its own list to `parent::__construct()`.
 
 ```php
 $history = Deque::of(Page::class);

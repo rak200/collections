@@ -8,7 +8,7 @@ use Countable;
 use InvalidArgumentException;
 use Iterator;
 use Rak200\Caster\Contracts\ToArray;
-use Rak200\Collections\Internal\ProvidesValueFactories;
+use Rak200\Collections\Internal\ProvidesListBackedFactories;
 
 /**
  * Double-ended queue. Thin facade over {@see LinkedList} that exposes
@@ -33,30 +33,23 @@ use Rak200\Collections\Internal\ProvidesValueFactories;
  */
 class Deque implements Iterator, Countable, ToArray
 {
-    use ProvidesValueFactories;
-
-    /** @var LinkedList<T_Value> */
-    private LinkedList $list;
+    use ProvidesListBackedFactories;
 
     /**
-     * Deque enforcing `$type` on its items, pushing `$items` to the back in order.
+     * Deque over `$list`, whose head is the front. The list carries the element type, so the
+     * deque's is the list's, statically and at run time.
      *
-     * @deprecated soft-deprecated in 0.5.0 — prefer the static factories ({@see self::of()}, {@see self::ofInt()}, {@see self::any()}, …). Stays public alongside the {@see LinkedList} constructor, which this deque calls internally; the `LinkedList`, `Queue` and `Deque` constructors become protected together in a later minor release (rak200/collections#4).
+     * The factories build the list through the `LinkedList` factory of the same name and hand
+     * it over unshared. A subclass that passes its own list to `parent::__construct()` should
+     * do the same, since every change to the list is a change to the deque.
      *
-     * @param string            $type  class name or built-in pseudo-type to enforce on items, or `'mixed'` to skip
-     * @param iterable<T_Value> $items initial items pushed to the back in order
-     *
-     * @throws InvalidArgumentException when any item does not satisfy $type
+     * @param LinkedList<T_Value> $list
      */
-    public function __construct(private string $type = 'mixed', iterable $items = [])
-    {
-        $this->list = new LinkedList($type, $items);
-    }
+    protected function __construct(private LinkedList $list) {}
 
     /**
-     * Typed factory for class instances. Unlike the constructor, the item
-     * type is inferred statically: `Deque::of(Foo::class)` is `Deque<Foo>`
-     * in both PHPStan and IDE analysis.
+     * Typed factory for class instances: `Deque::of(Foo::class)` is `Deque<Foo>` in both
+     * PHPStan and IDE analysis.
      *
      * @template T of object
      *
@@ -69,7 +62,7 @@ class Deque implements Iterator, Countable, ToArray
      */
     public static function of(string $class, iterable $items = []): self
     {
-        return new self($class, $items);
+        return new self(LinkedList::of($class, $items));
     }
 
     /**
@@ -79,7 +72,7 @@ class Deque implements Iterator, Countable, ToArray
      */
     public function getType(): string
     {
-        return $this->type;
+        return $this->list->getType();
     }
 
     /**

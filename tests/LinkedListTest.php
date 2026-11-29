@@ -200,15 +200,16 @@ final class LinkedListTest extends TestCase
         self::assertSame([0 => 'a', 1 => 'b', 2 => 'c'], $out);
     }
 
+    /** @param class-string $type */
     #[DataProvider('rejectedItemProvider')]
     public function testTypeEnforcementOnPush(string $type, mixed $wrong): void
     {
-        $list = new LinkedList($type);
+        $list = LinkedList::of($type);
         $this->expectException(InvalidArgumentException::class);
-        $list->push($wrong);
+        $list->push($wrong); // @phpstan-ignore argument.type (runtime rejection test)
     }
 
-    /** @return iterable<string, array{string, mixed}> */
+    /** @return iterable<string, array{class-string, mixed}> */
     public static function rejectedItemProvider(): iterable
     {
         yield 'non-object into stdClass list' => [stdClass::class, 'not-an-object'];

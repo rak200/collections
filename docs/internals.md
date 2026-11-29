@@ -71,7 +71,10 @@ $users = Vector::of(User::class);      // Vector<User>
 $bag   = Vector::any();                // Vector<mixed>
 ```
 
-The pseudo-type factories come from the `ProvidesValueFactories` trait and exist on the ten single-value collections: `Vector`, `Set`, `Stack`, `OrderedSet`, `MultiSet`, `PriorityQueue`, `ImmutableSet`, `LinkedList`, `Queue`, `Deque`.
+The pseudo-type factories exist on the ten single-value collections, from one of two traits:
+
+- **`ProvidesValueFactories`** passes the discriminator to the constructor. It serves `Vector`, `Set`, `Stack`, `OrderedSet`, `MultiSet`, `PriorityQueue`, `ImmutableSet` and `LinkedList`.
+- **`ProvidesListBackedFactories`** serves `Queue` and `Deque`, whose constructor takes the `LinkedList` they wrap. Each factory builds that list with the `LinkedList` factory of the same name. The element type reaches them from that factory's return type, and no discriminator ever does.
 
 `of()` is deliberately **not** in the trait — binding a per-call method template (`class-string<T>` → `self<T>`) does not resolve through a trait in IDE analysis — so each class declares its own `of()` inline. That is also why the signatures differ where the class needs it: `CircularBuffer::of($capacity, Foo::class, …)`, `OrderedSet::of(Foo::class, $items, ?$comparator)`, `Map::of($keyType, Foo::class, …)`, `ObjectMap::of(Key::class, Value::class, …)`.
 

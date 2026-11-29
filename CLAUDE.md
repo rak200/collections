@@ -22,7 +22,8 @@ implements, `Contracts\ToArray`.
 ```
 src/                         # one class per collection
 ├── AbstractCollection.php   # shared base of Vector, Stack, Set, OrderedSet and Map
-└── Internal/                # @internal: ValidatesType, HashesValues, ProvidesValueFactories, LinkedNode
+└── Internal/                # @internal: ValidatesType, HashesValues, ProvidesValueFactories,
+                             #   ProvidesListBackedFactories, LinkedNode
 phpstan/                     # CollectionTypeResolver, the PHPStan extension that binds generics from discriminators
 tests/                       # one *Test.php per src/ class, plus suites that span several
 docs/                        # the reference: an index, and one page per class

@@ -24,7 +24,6 @@ use PHPStan\Type\Type;
 use PHPStan\Type\TypeCombinator;
 use Rak200\Collections\BiMap;
 use Rak200\Collections\CircularBuffer;
-use Rak200\Collections\Deque;
 use Rak200\Collections\ImmutableMap;
 use Rak200\Collections\ImmutableSet;
 use Rak200\Collections\LinkedList;
@@ -34,7 +33,6 @@ use Rak200\Collections\MultiSet;
 use Rak200\Collections\ObjectMap;
 use Rak200\Collections\OrderedSet;
 use Rak200\Collections\PriorityQueue;
-use Rak200\Collections\Queue;
 use Rak200\Collections\Set;
 use Rak200\Collections\Stack;
 use Rak200\Collections\Vector;
@@ -63,6 +61,10 @@ final class CollectionTypeResolver implements ExpressionTypeResolverExtension
      * Per-class constructor slots, in `@template` declaration order.
      * Each slot: `[argument index, default discriminator, is-key flag]`.
      *
+     * `Queue` and `Deque` are absent on purpose: their constructor takes the
+     * `LinkedList` they wrap, not a discriminator, so PHPStan binds their
+     * generics natively, from the list's own type.
+     *
      * @var array<class-string, list<array{int, string, bool}>>
      */
     private const array SPEC = [
@@ -70,10 +72,8 @@ final class CollectionTypeResolver implements ExpressionTypeResolverExtension
         Set::class => [[0, 'mixed', false]],
         OrderedSet::class => [[0, 'mixed', false]],
         Stack::class => [[0, 'mixed', false]],
-        Queue::class => [[0, 'mixed', false]],
         LinkedList::class => [[0, 'mixed', false]],
         MultiSet::class => [[0, 'mixed', false]],
-        Deque::class => [[0, 'mixed', false]],
         PriorityQueue::class => [[0, 'mixed', false]],
         ImmutableSet::class => [[0, 'mixed', false]],
         CircularBuffer::class => [[1, 'mixed', false]],

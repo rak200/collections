@@ -150,6 +150,34 @@ final class TypedFactoriesTest extends TestCase
         self::assertCount(1, $objects);
     }
 
+    /**
+     * `Queue` and `Deque` take their pseudo-type factories from `ProvidesListBackedFactories`,
+     * which builds the list each one wraps through the `LinkedList` factory of the same name. The
+     * discriminator and the items each collection reports are that list's, so every factory is
+     * pinned by both, on both classes.
+     */
+    public function testListBackedPseudoTypeFactories(): void
+    {
+        $object = new stdClass();
+        $callable = static fn (): int => 1;
+
+        self::assertListBacked(Queue::any([1, 'a']), 'mixed', [1, 'a']);
+        self::assertListBacked(Queue::ofObject([$object]), 'object', [$object]);
+        self::assertListBacked(Queue::ofInt([1, 2]), 'int', [1, 2]);
+        self::assertListBacked(Queue::ofString(['a', 'b']), 'string', ['a', 'b']);
+        self::assertListBacked(Queue::ofBool([true, false]), 'bool', [true, false]);
+        self::assertListBacked(Queue::ofFloat([1.5, 2.5]), 'float', [1.5, 2.5]);
+        self::assertListBacked(Queue::ofCallable([$callable]), 'callable', [$callable]);
+
+        self::assertListBacked(Deque::any([1, 'a']), 'mixed', [1, 'a']);
+        self::assertListBacked(Deque::ofObject([$object]), 'object', [$object]);
+        self::assertListBacked(Deque::ofInt([1, 2]), 'int', [1, 2]);
+        self::assertListBacked(Deque::ofString(['a', 'b']), 'string', ['a', 'b']);
+        self::assertListBacked(Deque::ofBool([true, false]), 'bool', [true, false]);
+        self::assertListBacked(Deque::ofFloat([1.5, 2.5]), 'float', [1.5, 2.5]);
+        self::assertListBacked(Deque::ofCallable([$callable]), 'callable', [$callable]);
+    }
+
     public function testPriorityQueueFactories(): void
     {
         $pq = PriorityQueue::ofString(['a', 'b']);
@@ -235,5 +263,15 @@ final class TypedFactoriesTest extends TestCase
         self::assertSame($value, $m->get($key));
         self::assertSame(DateTimeImmutable::class, $m->getKeyType());
         self::assertSame(stdClass::class, $m->getValueType());
+    }
+
+    /**
+     * @param Deque<covariant mixed>|Queue<covariant mixed> $collection
+     * @param list<mixed>                                   $items
+     */
+    private static function assertListBacked(Deque|Queue $collection, string $type, array $items): void
+    {
+        self::assertSame($type, $collection->getType());
+        self::assertSame($items, $collection->toArray());
     }
 }

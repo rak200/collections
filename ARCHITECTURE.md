@@ -8,11 +8,11 @@ library, and the ones a contributor could undo by accident.
 
 Collections are built through static factories, not with `new`: `any()`, `of()`, and the
 pseudo-type family `ofInt()`, `ofString()`, `ofBool()`, `ofFloat()`, `ofObject()` and
-`ofCallable()`. The constructors are `protected`, apart from the three exceptions below. A
-discriminator string passed to `new` is a runtime value, and no analyser can turn it into a
-generic parameter. A factory that declares a literal `@return self<int>` works in PHPStan and in
-an IDE alike. [`docs/internals.md`](docs/internals.md#construction--the-factory-scheme) lists the
-factories per class.
+`ofCallable()`. The constructors are `protected`. A discriminator string passed to `new` is a
+runtime value, and no analyser can turn it into a generic parameter. A factory that declares a
+literal `@return self<int>` works in PHPStan and in an IDE alike.
+[`docs/internals.md`](docs/internals.md#construction--the-factory-scheme) lists the factories per
+class.
 
 - **`protected`, not `private`.** A consumer can subclass a collection and still call
   `parent::__construct()`. `tests/ConstructorVisibilityTest.php` pins this for every class that
@@ -21,10 +21,13 @@ factories per class.
 - **`of()` is declared inline in every class**, not in the `ProvidesValueFactories` trait. A
   per-call method template (`class-string<T>` → `self<T>`) does not resolve through a trait in IDE
   analysis.
-- **`LinkedList`, `Queue` and `Deque` keep public constructors**, soft-`@deprecated` since 0.5.0.
-  `Queue` and `Deque` compose a `LinkedList`, and its element type cannot flow through `any()`,
-  which returns `mixed`. Making the three constructors `protected` is a breaking change, and
-  [`ROADMAP.md`](ROADMAP.md) carries it.
+- **`Queue` and `Deque` are handed the `LinkedList` they wrap.** Their constructor takes the
+  list, not a discriminator. Their pseudo-type factories come from `ProvidesListBackedFactories`,
+  which builds the list through the `LinkedList` factory of the same name, so the element type
+  reaches them from that factory's literal return type. Nothing outside `LinkedList` calls its
+  constructor, so all three stay `protected`. Building the list from a discriminator instead would
+  need a public `LinkedList` method that takes one at run time: a constructor under another name,
+  and the untyped path the factories exist to close.
 - **An analyser extension covers the constructor calls that no factory makes.**
   `phpstan/CollectionTypeResolver.php` binds a collection's generic parameters from its
   discriminator argument. PHPStan runs it and an IDE does not, so the factories still carry
@@ -72,8 +75,9 @@ deliberate. Each is declared in its file's `use function` block, and each has it
 3. Implement `Rak200\Caster\Contracts\ToArray`, as every collection does.
 4. Declare its generics in docblocks (`@template T_Value`, `@template T_Key of int|string`).
 5. Make its constructor `protected`, and give it the factories: `of()` inline and, for a
-   single-value collection, the `ProvidesValueFactories` trait. Add it to
-   `tests/ConstructorVisibilityTest.php`, and to the `SPEC` table in
+   single-value collection, the `ProvidesValueFactories` trait, or `ProvidesListBackedFactories`
+   for one that wraps a `LinkedList`. Add it to `tests/ConstructorVisibilityTest.php` and, when
+   its constructor takes a discriminator, to the `SPEC` table in
    `phpstan/CollectionTypeResolver.php`.
 6. State the complexity of every public method in its docblock, and list the methods in the class
    description grouped by complexity.
