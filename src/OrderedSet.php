@@ -11,9 +11,6 @@ use Rak200\Collections\Internal\ProvidesValueFactories;
 use Rak200\Collections\Internal\ValidatesType;
 use Rak200\Utils\Arr;
 
-use function array_search;
-use function uasort;
-
 /**
  * Unique-element set with a predictable iteration order.
  *
@@ -107,9 +104,9 @@ class OrderedSet extends AbstractCollection
      */
     public function key(): ?int
     {
-        $pos = array_search(parent::key(), Arr::keys($this->items), true);
+        $key = parent::key();
 
-        return $pos === false ? null : $pos;
+        return $key === null ? null : Arr::keyPositionOrNull($this->items, $key);
     }
 
     /**
@@ -131,7 +128,7 @@ class OrderedSet extends AbstractCollection
         }
         $this->items[$hash] = $item;
         if ($this->comparator !== null) {
-            uasort($this->items, $this->comparator);
+            $this->items = Arr::sort($this->items, $this->comparator, preserveKeys: true);
         }
 
         return true;

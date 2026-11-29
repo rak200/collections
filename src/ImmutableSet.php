@@ -13,7 +13,6 @@ use Rak200\Collections\Internal\ProvidesValueFactories;
 use Rak200\Collections\Internal\ValidatesType;
 use Rak200\Utils\Arr;
 
-use function count;
 use function key;
 use function next;
 use function reset;
@@ -217,10 +216,10 @@ final class ImmutableSet implements Iterator, Countable, ToArray
         return true;
     }
 
-    /** Number of items currently stored. Complexity: O(1). See {@see AbstractCollection::count()} for why the native `count()` stays here. */
+    /** Number of items currently stored. Complexity: O(1). */
     public function count(): int
     {
-        return count($this->items);
+        return Arr::count($this->items);
     }
 
     /** Whether the set holds no items. Complexity: O(1). */

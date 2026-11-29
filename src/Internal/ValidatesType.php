@@ -27,10 +27,13 @@ use function is_a;
  * - any other string — treated as a class-string; checked with `is_a()`
  *
  * The class-string arm keeps the native `is_a()` rather than utils'
- * {@see Type::isInstance()} / {@see Type::isA()}: both declare a
- * `class-string<T>` parameter, while `$type` here is an unconstrained string
- * validated at runtime — adopting them would only trade a native call for a
- * PHPStan suppression.
+ * {@see Type::isInstance()}. That helper takes a `class-string<T>`, and the
+ * narrowing utils documents for a runtime name — `Type::isClassName($type) ||
+ * Type::isInterfaceName($type)` in front of the call — is dead weight here:
+ * `instanceof` already rejects a name that is not a loaded class or interface,
+ * so the guard changes no result. It would add a `class_exists()` (and, for an
+ * interface, an `interface_exists()`) to every check and leave two equivalent
+ * mutants behind, all to satisfy the analyser.
  *
  * Callers pass their own type as the first argument; the helper has no
  * knowledge of the containing class or its property layout.

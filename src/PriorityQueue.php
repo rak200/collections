@@ -13,7 +13,6 @@ use Rak200\Collections\Internal\ValidatesType;
 use Rak200\Utils\Arr;
 
 use function array_pop;
-use function count;
 
 /**
  * Max-heap priority queue. Items with higher priority are extracted first;
@@ -146,10 +145,10 @@ class PriorityQueue implements Iterator, Countable, ToArray
         return $this->heap[0]['item'] ?? null;
     }
 
-    /** Number of items currently in the queue. Complexity: O(1). See {@see AbstractCollection::count()} for why the native `count()` stays here. */
+    /** Number of items currently in the queue. Complexity: O(1). */
     public function count(): int
     {
-        return count($this->heap);
+        return Arr::count($this->heap);
     }
 
     /** Whether the queue holds no items. Complexity: O(1). */

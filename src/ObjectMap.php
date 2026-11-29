@@ -12,7 +12,6 @@ use Rak200\Collections\Internal\HashesValues;
 use Rak200\Collections\Internal\ValidatesType;
 use Rak200\Utils\Arr;
 
-use function count;
 use function key;
 use function next;
 use function reset;
@@ -191,10 +190,10 @@ class ObjectMap implements Iterator, Countable, ToArray
         return Arr::values($this->values);
     }
 
-    /** Number of entries currently stored. Complexity: O(1). See {@see AbstractCollection::count()} for why the native `count()` stays here. */
+    /** Number of entries currently stored. Complexity: O(1). */
     public function count(): int
     {
-        return count($this->keys);
+        return Arr::count($this->keys);
     }
 
     /** Whether the map holds no entries. Complexity: O(1). */

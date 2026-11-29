@@ -13,7 +13,6 @@ use Rak200\Collections\Internal\ValidatesType;
 use Rak200\Utils\Arr;
 use Rak200\Utils\Type;
 
-use function count;
 use function key;
 use function next;
 use function reset;
@@ -233,10 +232,10 @@ class BiMap implements Iterator, Countable, ToArray
         return true;
     }
 
-    /** Number of mappings currently stored. Complexity: O(1). See {@see AbstractCollection::count()} for why the native `count()` stays here. */
+    /** Number of mappings currently stored. Complexity: O(1). */
     public function count(): int
     {
-        return count($this->keyToValue);
+        return Arr::count($this->keyToValue);
     }
 
     /** Whether the map holds no mappings. Complexity: O(1). */

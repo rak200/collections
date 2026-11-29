@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**rak200/collections** is a standalone PHP 8.4+ library providing typed generic collection types. It depends on `rak200/caster` (`^3.1`, for the `Contracts\ToArray` interface — the only symbol consumed) and `rak200/utils` (`^4.4`, for the `Arr` / `Type` / `Hash` helpers used internally).
+**rak200/collections** is a standalone PHP 8.4+ library providing typed generic collection types. It depends on `rak200/caster` (`^3.1`, for the `Contracts\ToArray` interface — the only symbol consumed) and `rak200/utils` (`^4.5`, for the `Arr` / `Type` / `Hash` / `Num` helpers used internally).
 
 ## Structure
 
@@ -50,7 +50,7 @@ All classes live under the `Rak200\Collections` namespace (PSR-4 from `src/`); t
 
 `composer test` (or `vendor/bin/phpunit`) runs the suite. PHPUnit 13 is required (in `require-dev`). Each `src/X.php` has a paired `tests/XTest.php` covering construction, type enforcement, public API, interface compliance, and edge cases (empty operations, null returns, duplicates).
 
-`composer phpstan` runs PHPStan at `level: max` (`phpstan/phpstan ^2.0`, in `require-dev`) over `phpstan/`, `src/`, and `tests/`. The project ships an `ExpressionTypeResolverExtension` — `Rak200\Collections\PHPStan\CollectionTypeResolver` in `phpstan/CollectionTypeResolver.php` — that binds each collection's generic parameters from the discriminator strings passed to its factory/constructor (`'int'` → `int`, `Foo::class` → `Foo`, etc.), so `Vector::ofInt()` resolves to `Vector<int>` even though the tooling can't otherwise infer a type from a runtime string. It's registered in `phpstan.neon.dist`; PHPStan runs the extension but the IDE (DEVSENSE) does not, which is why the factories carry plain `@return self<int>` docblocks that both understand.
+`composer phpstan` runs PHPStan at `level: max` (`phpstan/phpstan ^2.2.15`, in `require-dev` — 2.2.5 does not carry the key type through `Arr::searchOrNull()`, which `MultiMap::removeValue()` relies on; 2.2.15 is the oldest release verified to) over `phpstan/`, `src/`, and `tests/`. The project ships an `ExpressionTypeResolverExtension` — `Rak200\Collections\PHPStan\CollectionTypeResolver` in `phpstan/CollectionTypeResolver.php` — that binds each collection's generic parameters from the discriminator strings passed to its factory/constructor (`'int'` → `int`, `Foo::class` → `Foo`, etc.), so `Vector::ofInt()` resolves to `Vector<int>` even though the tooling can't otherwise infer a type from a runtime string. It's registered in `phpstan.neon.dist`; PHPStan runs the extension but the IDE (DEVSENSE) does not, which is why the factories carry plain `@return self<int>` docblocks that both understand.
 
 Test construction: constructors are `protected` (see below), so tests build through the public factories. The few cases with no factory — the `'array'`/`'iterable'` discriminators, pseudo-typed map values, partially-typed object maps — go through the `tests/ConstructsProtected.php` trait's `build(Cls::class, ...$args)` helper (Reflection: `newInstanceWithoutConstructor()` + `getConstructor()?->invokeArgs()`, so the protected constructor's validation still fires). Negative type-rejection tests deliberately violate the static types and carry a `// @phpstan-ignore` on the offending line.
 
@@ -144,7 +144,7 @@ All dispatch lives in `Internal\ValidatesType::checkType()`. `Map`/`BiMap` `$key
 - Constructor: `new OrderedSet(string $type = 'mixed', ?Closure $comparator = null, iterable $items = [])`
   - `$comparator`: `fn(T $a, T $b): int` (usort-style); `null` = insertion order
 - Methods: `add()`/`remove()`/`contains()` (same shape as `Set`), plus `first()`/`last()`
-- With a comparator, `uasort` runs on every `add()` (O(n log n) per insert)
+- With a comparator, `Arr::sort(..., preserveKeys: true)` re-sorts the backing array on every `add()` (O(n log n) per insert)
 
 **`BiMap<T_Key, T_Value>`**
 - Implements `Iterator`, `Countable`, `ToArray` (standalone — two parallel arrays)
@@ -266,23 +266,32 @@ The shared conventions' prefer-`rak200/utils`-over-native rule applies, and the 
 done — the natives that remain are **deliberate** (each declared in its file's
 `use function` block). Don't "fix" them:
 
-- **`count()` inside `Countable::count()`** — `Arr::count()` declares plain `int`, while
-  `Countable::count()` is analysed as `int<0, max>` under PHPStan max; the helper only buys
-  a suppression. `Arr::count()` **is** used everywhere the value isn't returned straight
-  out of `count()` (`Stack`, `MultiMap::countKey()`/`total()`, `MultiSet::distinct()`,
-  `PriorityQueue`'s heap arithmetic).
-- **`array_search()`** (`Set::key()`, `OrderedSet::key()`, `MultiMap::removeValue()`) — the
-  native stub resolves the array's key type generically (`int` over a list);
-  `Arr::searchOrNull()` declares `int|string|null` and would force a cast to satisfy
-  `key(): ?int` / `array_splice()`.
-- **`is_a()`** (class-string arm of `ValidatesType::checkType()`) — `Type::isInstance()` /
-  `Type::isA()` require a `class-string<T>`; the discriminator is an unconstrained runtime
-  string.
-- **`max()`** (`MultiSet::count()`, `LinkedList::remove()`) — `Num::max()` widens to
-  `float|int|Number`, breaking both `int` return contracts.
-- **`array_pop()`, `array_splice()`, `uasort()`, `key()`/`next()`/`reset()`, `serialize()`,
-  `spl_object_id()`, `var_export()`** — no equivalent, or the utils equivalent is immutable
-  (`Arr::pop()` returns an `[element, rest]` pair) where the call site mutates in place.
+- **`is_a()`** (class-string arm of `ValidatesType::checkType()`) — `Type::isInstance()`
+  takes a `class-string<T>`, and the narrowing utils 4.5 documents for a runtime name
+  (`Type::isClassName($type) || Type::isInterfaceName($type)` in front of the call) is dead
+  weight here: `instanceof` already rejects a name that is not a loaded class or interface,
+  so the guard changes no result. It would add a `class_exists()` (and, for an interface,
+  an `interface_exists()`) to every check and leave two equivalent mutants behind, all to
+  satisfy the analyser.
+- **`max()`** (`MultiSet::count()`, `LinkedList::remove()`) — both clamp into an
+  `int<0, max>` property. `Num::max()` widens to `float|int|Number`, and the conditional
+  utils 4.5 added (`int` over an `iterable<int>`) still cannot express the range: PHPStan
+  derives it from the literal `0` in the native's own stub.
+- **`var_export()` in `HashesValues::hashValue()`** (`'f:' . var_export($value, true)` over
+  an arbitrary float) — `Num::toStr()` looks like the replacement and is not: it throws on
+  NAN/INF (deliberately — no string form of those reads back through `parseFloat`), so the
+  call site would need `Num::isFinite($v) ? Num::toStr($v) : var_export($v, true)`, longer
+  than the native it replaces.
+- **`array_pop()`, `key()`/`next()`/`reset()`, `serialize()`, `spl_object_id()`, and the
+  `var_export()` in `BiMap`'s conflict message** — no equivalent, or the utils equivalent
+  is immutable (`Arr::pop()` returns an `[element, rest]` pair) where the call site mutates
+  in place.
+- **`MultiMap::flattenSnapshot()` keeps its nested `foreach`** — not a native, but the
+  obvious `Arr::flatMap()` rewrite does not type-check: PHPStan infers the callback's
+  `[$key, $value]` against the class templates' bounds, as `array{int|string, mixed}`,
+  which cannot satisfy `list<array{T_Key, T_Value}>` without a suppression.
+  `MultiMap::values()` does use `Arr::flatMap()`, since its callback returns the list
+  unchanged.
 
 ## Versioning
 
@@ -292,8 +301,11 @@ Consumers using `"type": "vcs"` in their `composer.json` resolve versions from g
 
 ## Roadmap
 
-Pending work, without a committed target version. **Breaking** — only lands in a major
-release. The `@deprecated` docblocks remain the source of truth.
+Pending work, without a committed target version.
+
+### Breaking — only lands in a major release
+
+The `@deprecated` docblocks remain the source of truth.
 
 1. **Make `LinkedList`, `Queue`, and `Deque` constructors `protected`** — soft-`@deprecated`
    since 0.5.0 (`src/LinkedList.php`, `src/Queue.php`, `src/Deque.php`). They stay public

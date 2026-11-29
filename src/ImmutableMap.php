@@ -14,7 +14,6 @@ use Rak200\Collections\Internal\ValidatesType;
 use Rak200\Utils\Arr;
 use Rak200\Utils\Type;
 
-use function count;
 use function key;
 use function next;
 use function reset;
@@ -170,10 +169,10 @@ final class ImmutableMap implements Iterator, ArrayAccess, Countable, ToArray
         return Arr::values($this->items);
     }
 
-    /** Number of entries currently stored. Complexity: O(1). See {@see AbstractCollection::count()} for why the native `count()` stays here. */
+    /** Number of entries currently stored. Complexity: O(1). */
     public function count(): int
     {
-        return count($this->items);
+        return Arr::count($this->items);
     }
 
     /** Whether the map holds no entries. Complexity: O(1). */
